@@ -16,21 +16,21 @@
 
 ---
 
-## Perche'
+## Perché
 
 Le schede NVMe RAID non HPE/Dell/Lenovo non vengono monitorate dall'iLO/iDRAC del server e
 il produttore fornisce solo un tool a riga di comando (`mnv_cli.exe`).
 Questa dashboard legge quel tool una volta al giorno (o su richiesta) e mostra a colpo d'occhio
 se il RAID e i dischi stanno bene.
 
-## Funzionalita'
+## Funzionalità
 
 - **Semaforo generale** (Tutto OK / Attenzione / Problema) e riepilogo dei problemi in alto
 - **Stato del RAID**: Functional / Degraded, livello, dimensione, dischi
 - **Per ogni NVMe**: temperatura, usura, Critical Warning, errori dati, modello, seriale, firmware
 - **Grafico temperature** degli ultimi 30 giorni con soglie di attenzione
 - **Pulsante "Aggiorna"** per leggere i valori del momento (versione `.hta`)
-- **Avviso dati vecchi** se l'aggiornamento automatico si e' fermato
+- **Avviso dati vecchi** se l'aggiornamento automatico si è fermato
 - Nessuna dipendenza: PowerShell 5.1 (incluso in Windows Server), niente Python, niente server web
 
 <p align="center">
@@ -46,7 +46,7 @@ se il RAID e i dischi stanno bene.
 | Tool | `mnv_cli.exe` (cartella `win\64` del pacchetto tool fornito con la scheda) |
 | Permessi | Account amministratore |
 
-> `mnv_cli.exe` **non e' incluso** nel repository: e' software del produttore.
+> `mnv_cli.exe` **non è incluso** nel repository: è software del produttore.
 > Si trova nel pacchetto `PCIe_NVMe_RAID_2241 tools` (file `win.rar` → cartella `64`).
 
 ## Installazione
@@ -60,6 +60,8 @@ se il RAID e i dischi stanno bene.
    ```
 
 4. Devono comparire 5 righe verdi. Sul desktop trovi il collegamento **Dashboard Kalea**.
+5. *(Consigliato)* Tasto destro sul collegamento → **Aggiungi alla barra delle applicazioni**:
+   aprendo la dashboard da lì, nella barra compare il logo invece dell'icona generica.
 
 ### Parametri opzionali
 
@@ -80,21 +82,21 @@ se il RAID e i dischi stanno bene.
 |---|---|
 | `C:\Tools\Kalea\scripts\` | `collect.ps1`, `template.html`, `logo.ico`, storico e log |
 | `C:\Tools\Kalea\dashboard\` | `dashboard.hta`, `dashboard.html`, `Aggiorna.bat` |
-| Attivita' pianificata | **Kalea Dashboard**, ogni giorno all'ora scelta, account SYSTEM |
+| Attività pianificata | **Kalea Dashboard**, ogni giorno all'ora scelta, account SYSTEM |
 | Condivisione | `\\SERVER\KaleaDash` in sola lettura (salvo `-NoShare`) |
-| Firewall | Abilita "Gestione remota attivita' pianificate" (per `Aggiorna.bat` da altri PC) |
-| Desktop | Collegamento **Dashboard Kalea** per tutti gli utenti |
+| Firewall | Abilita "Gestione remota attività pianificate" (per `Aggiorna.bat` da altri PC) |
+| Desktop | Collegamento **Dashboard Kalea** per tutti gli utenti (avvia `mshta.exe` con il logo come icona) |
 
 ## Utilizzo
 
 | Dove | Come | Pulsante Aggiorna |
 |---|---|---|
-| Sul server (anche via RDP) | Doppio clic su **Dashboard Kalea** (apre `dashboard.hta`) | Si', nella pagina |
+| Sul server (anche via RDP) | Doppio clic su **Dashboard Kalea** (apre `dashboard.hta`) | Sì, nella pagina |
 | Da un altro PC | Apri `\\SERVER\KaleaDash\dashboard.html` nel browser | No: doppio clic su `Aggiorna.bat` nella stessa cartella |
 
-> **Cos'e' un file `.hta`?** E' una pagina web che Windows apre come un programma (`mshta.exe`)
-> invece che nel browser. A differenza di una pagina normale puo' lanciare comandi, per questo il
-> pulsante **Aggiorna** funziona. Usa il motore di Internet Explorer: la pagina e' scritta per
+> **Cos'è un file `.hta`?** È una pagina web che Windows apre come un programma (`mshta.exe`)
+> invece che nel browser. A differenza di una pagina normale può lanciare comandi, per questo il
+> pulsante **Aggiorna** funziona. Usa il motore di Internet Explorer: la pagina è scritta per
 > essere compatibile con entrambi.
 
 ## Soglie del semaforo
@@ -130,7 +132,7 @@ kalea-raid-dashboard/
 ## Come funziona
 
 ```
-Attivita' pianificata (giornaliera) / pulsante Aggiorna
+Attività pianificata (giornaliera) / pulsante Aggiorna
         │
         ▼
 collect.ps1 ──► mnv_cli info -o vd      stato RAID
@@ -149,12 +151,13 @@ funziona anche aprendola come file.
 | Problema | Soluzione |
 |---|---|
 | Pagina rossa "mnv_cli.exe non trovato" | Controlla il percorso o reinstalla con `-CliPath` |
-| "Dati vecchi" | L'attivita' pianificata non gira: `Get-ScheduledTask 'Kalea Dashboard'` e `scripts\collect.log` |
-| Il pulsante Aggiorna da' errore | Serve un account amministratore del server |
+| "Dati vecchi" | L'attività pianificata non gira: `Get-ScheduledTask 'Kalea Dashboard'` e `scripts\collect.log` |
+| Il pulsante Aggiorna dà errore | Serve un account amministratore del server |
+| Icona generica nella barra delle applicazioni | Aggiungi **Dashboard Kalea** alla barra (tasto destro → Aggiungi alla barra delle applicazioni) e aprila da lì. Nella barra del titolo resta l'icona generica (limite di `mshta.exe` in modalità moderna) |
 | Il file `.hta` non si apre | Defender/antivirus potrebbe bloccare `mshta.exe`: usa `dashboard.html` |
 | `Aggiorna.bat` da altri PC fallisce | Account non amministratore o regola firewall disattivata |
 | Pagina non raggiungibile da altri PC | Verifica condivisione `\\SERVER\KaleaDash`, firewall (condivisione file) e permessi |
-| Valori vuoti dopo aggiornamento del tool | Il formato di `mnv_cli` e' cambiato: confronta l'output con le chiavi in `collect.ps1` |
+| Valori vuoti dopo aggiornamento del tool | Il formato di `mnv_cli` è cambiato: confronta l'output con le chiavi in `collect.ps1` |
 
 Log: `C:\Tools\Kalea\scripts\collect.log` (ultime 200 righe).
 
@@ -170,7 +173,7 @@ powershell -ExecutionPolicy Bypass -File .\uninstall.ps1 -KeepData  # conserva l
 ## Note
 
 - Progetto indipendente, **non affiliato** a KALEA-INFORMATIQUE, Marvell o HPE.
-- La dashboard e' in **sola lettura**: non esegue operazioni sul RAID.
+- La dashboard è in **sola lettura**: non esegue operazioni sul RAID.
 - Testato con scheda KALEA-INFORMATIQUE PCIe 3.0 x8 (Marvell 88NR2241), 2× Samsung 990 PRO 1TB in RAID 1,
   su HPE ProLiant ML350 Gen11 con Windows Server 2025.
 

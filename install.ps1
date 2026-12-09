@@ -81,7 +81,8 @@ if (Test-Path $hta) {
 # 5. Collegamento sul desktop (tutti gli utenti)
 $ws = New-Object -ComObject WScript.Shell
 $s  = $ws.CreateShortcut("$desk\Dashboard Kalea.lnk")
-$s.TargetPath   = $hta
+$s.TargetPath   = Join-Path $env:WINDIR 'System32\mshta.exe'
+$s.Arguments    = "`"$hta`""
 $s.IconLocation = Join-Path $scripts 'logo.ico'
 $s.Save()
 Remove-Item "$desk\Aggiorna Kalea.lnk" -ErrorAction SilentlyContinue
