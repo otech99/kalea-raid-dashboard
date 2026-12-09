@@ -1,0 +1,10 @@
+# Dati generati sul server (non vanno nel repository)
+history.csv
+collect.log
+dashboard.html
+dashboard.hta
+*.tmp
+
+# Tool del produttore (scaricarlo dal pacchetto della scheda)
+mnv_cli.exe
+win/

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalea RAID Dashboard</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNCIgZmlsbD0iIzFlMjkzYiIvPgogIDxyZWN0IHg9IjEyIiB5PSIxMyIgd2lkdGg9IjQwIiBoZWlnaHQ9IjExIiByeD0iMyIgZmlsbD0iI2Y4ZmFmYyIvPgogIDxyZWN0IHg9IjEyIiB5PSIyOCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjExIiByeD0iMyIgZmlsbD0iI2Y4ZmFmYyIvPgogIDxjaXJjbGUgY3g9IjQ1IiBjeT0iMTguNSIgcj0iMi42IiBmaWxsPSIjMjJjNTVlIi8+CiAgPGNpcmNsZSBjeD0iNDUiIGN5PSIzMy41IiByPSIyLjYiIGZpbGw9IiMyMmM1NWUiLz4KICA8cmVjdCB4PSIxNyIgeT0iMTciIHdpZHRoPSIxNiIgaGVpZ2h0PSIzIiByeD0iMS41IiBmaWxsPSIjOTRhM2I4Ii8+CiAgPHJlY3QgeD0iMTciIHk9IjMyIiB3aWR0aD0iMTYiIGhlaWdodD0iMyIgcng9IjEuNSIgZmlsbD0iIzk0YTNiOCIvPgogIDxwb2x5bGluZSBwb2ludHM9IjEwLDUwIDIyLDUwIDI2LDQ0IDMxLDU1IDM2LDQ2IDM5LDUwIDU0LDUwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyMmM1NWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg==">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", Arial, sans-serif; background:#f3f4f6; color:#111827; }
+  header { display:-ms-flexbox; display:flex; -ms-flex-align:center; align-items:center; padding:14px 24px;
+           background:#fff; border-bottom:1px solid #e5e7eb; }
+  .logo { width:38px; height:38px; margin-right:14px; -ms-flex:none; flex:none; }
+  .stato { margin-left:auto; margin-right:16px; display:-ms-flexbox; display:flex; -ms-flex-align:center;
+           align-items:center; font-size:14px; font-weight:600; white-space:nowrap; }
+  .dot { width:18px; height:18px; border-radius:50%; margin-right:8px; -ms-flex:none; flex:none; }
+  .dot.ok { background:#16a34a; } .dot.warn { background:#d97706; } .dot.bad { background:#dc2626; }
+  h1 { font-size:19px; margin:0; }
+  .sub { color:#6b7280; font-size:13px; margin-top:2px; }
+  button { padding:8px 16px; font-size:14px; border:1px solid #d1d5db;
+           background:#f9fafb; border-radius:6px; cursor:pointer; font-family:inherit; }
+  button:hover { background:#eef2f7; }
+  button[disabled] { color:#9ca3af; cursor:default; }
+  main { max-width:1000px; margin:10px auto; padding:0 8px; display:-ms-flexbox; display:flex;
+         -ms-flex-wrap:wrap; flex-wrap:wrap; }
+  .card { -ms-flex:1 1 auto; flex:1 1 auto; width:280px; min-width:260px; margin:8px; background:#fff;
+          border:1px solid #e5e7eb; border-top:4px solid #e5e7eb; border-radius:10px; padding:14px 16px; }
+  .card.ok { border-top-color:#16a34a; } .card.warn { border-top-color:#d97706; }
+  .card.bad { border-top-color:#dc2626; }
+  .wide { -ms-flex:0 0 auto; flex:0 0 auto; width:calc(100% - 16px); }
+  .card h2 { font-size:15px; margin:0 0 8px; }
+  .row { display:-ms-flexbox; display:flex; -ms-flex-pack:justify; justify-content:space-between;
+         padding:6px 0; border-bottom:1px solid #e5e7eb; font-size:14px; }
+  .row:last-child { border-bottom:0; }
+  .v { font-weight:600; text-align:right; }
+  .v.ok { color:#16a34a; } .v.warn { color:#d97706; } .v.bad { color:#dc2626; }
+  .big { font-size:34px; font-weight:600; margin:2px 0 6px; }
+  .big.ok { color:#16a34a; } .big.warn { color:#d97706; } .big.bad { color:#dc2626; }
+  .small { font-size:12px; color:#6b7280; margin-top:8px; line-height:1.5; }
+  .alert { background:#fef2f2; border:1px solid #fecaca; color:#991b1b; }
+  .alert.warn { background:#fffbeb; border-color:#fde68a; color:#92400e; }
+  .alert ul { margin:4px 0 0; padding-left:18px; font-size:14px; }
+  .legend { font-size:13px; color:#6b7280; margin-top:4px; }
+  .legend span { margin-right:16px; white-space:nowrap; }
+  .legend i { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:5px; }
+  footer { text-align:center; font-size:12px; color:#6b7280; padding:4px 16px 24px; }
+  .firma { text-align:right; font-size:10px; color:#d1d5db; padding:0 16px 8px; }
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="#1e293b"/>
+    <rect x="12" y="13" width="40" height="11" rx="3" fill="#f8fafc"/>
+    <rect x="12" y="28" width="40" height="11" rx="3" fill="#f8fafc"/>
+    <circle cx="45" cy="18.5" r="2.6" fill="#22c55e"/>
+    <circle cx="45" cy="33.5" r="2.6" fill="#22c55e"/>
+    <rect x="17" y="17" width="16" height="3" rx="1.5" fill="#94a3b8"/>
+    <rect x="17" y="32" width="16" height="3" rx="1.5" fill="#94a3b8"/>
+    <polyline points="10,50 22,50 26,44 31,55 36,46 39,50 54,50" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div>
+    <h1 id="titolo">Scheda Kalea (RAID 1 sistema)</h1>
+    <div class="sub" id="upd"></div>
+  </div>
+  <div class="stato"><span id="dot" class="dot"></span><span id="statoTxt"></span></div>
+  <button id="btn" onclick="aggiorna()">Ricarica pagina</button>
+</header>
+<main id="main"></main>
+<footer id="foot">Aggiornamento automatico una volta al giorno.</footer>
+<div class="firma">@otech</div>
+
+<script>
+var D = __DATA__;
+
+// Soglie semaforo
+var S = { tempGiallo:55, tempRosso:65, usuraGiallo:80, usuraRosso:95,
+          oreGiallo:26, oreRosso:50, dischiAttesi:2 };
+
+var NOMI = ['ok', 'warn', 'bad'];
+var COL  = ['#2563eb', '#9333ea', '#0891b2', '#db2777'];
+var peggiore = 0, messaggi = [];
+
+function livello(n, msg) {
+  if (n > peggiore) peggiore = n;
+  if (n > 0 && msg) messaggi.push({ n: n, msg: msg });
+  return n;
+}
+function esc(s) {
+  return String(s == null || s === '' ? '-' : s).replace(/[&<>"]/g, function (c) {
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c];
+  });
+}
+function riga(k, v, n) {
+  return '<div class="row"><span>' + esc(k) + '</span><span class="v ' +
+         (n == null ? '' : NOMI[n]) + '">' + esc(v) + '</span></div>';
+}
+function fmt(d)  { return d.toLocaleString('it-IT', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }); }
+function fmtG(d) { return d.toLocaleDateString('it-IT', { day:'2-digit', month:'2-digit' }); }
+function dt(x) {
+  var m = String(x).match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+):(\d+)/);
+  return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : new Date(NaN);
+}
+function soglia(v, g, r) { return v == null ? 1 : v >= r ? 2 : v >= g ? 1 : 0; }
+
+var html = '';
+
+// --- Ultimo aggiornamento -------------------------------------------
+var upd = dt(D.updated);
+var ore = (Date.now() - upd.getTime()) / 3600000;
+var nOre = ore >= S.oreRosso ? 2 : ore >= S.oreGiallo ? 1 : 0;
+livello(nOre, 'Dati vecchi: ultimo aggiornamento ' + Math.floor(ore) + ' ore fa (lo script si e\' fermato?)');
+var fa = ore < 1 ? Math.max(0, Math.round(ore * 60)) + ' minuti fa' : Math.floor(ore) + ' ore fa';
+document.getElementById('upd').textContent = 'Ultimo aggiornamento: ' + fmt(upd) + ' (' + fa + ')';
+
+// --- Errore di lettura ----------------------------------------------
+if (!D.ok) {
+  livello(2, 'Errore nella lettura dei dati: ' + D.error);
+}
+
+// --- Volumi RAID ----------------------------------------------------
+(D.vds || []).forEach(function (v) {
+  var n = livello(v.status === 'Functional' ? 0 : 2,
+                  'RAID "' + v.name + '" in stato ' + v.status);
+  html += '<div class="card ' + NOMI[n] + '"><h2>RAID &ldquo;' + esc(v.name) + '&rdquo;</h2>' +
+          '<div class="big ' + NOMI[n] + '">' + esc(v.status) + '</div>' +
+          riga('Livello', v.mode) + riga('Dimensione', v.size) + riga('Dischi', v.pds) + '</div>';
+});
+if (D.ok && (D.vds || []).length === 0) livello(2, 'Nessun volume RAID trovato');
+
+// --- Dischi NVMe ----------------------------------------------------
+var dischi = D.disks || [];
+if (D.ok && dischi.length < S.dischiAttesi)
+  livello(2, 'Trovati ' + dischi.length + ' dischi su ' + S.dischiAttesi + ' attesi');
+
+dischi.forEach(function (d) {
+  var nt = livello(soglia(d.temp, S.tempGiallo, S.tempRosso), 'NVMe ' + d.id + ': temperatura ' + d.temp + ' °C');
+  var nu = livello(soglia(d.wear, S.usuraGiallo, S.usuraRosso), 'NVMe ' + d.id + ': usura ' + d.wear + '%');
+  var nc = livello(d.crit === '0x00' ? 0 : 2, 'NVMe ' + d.id + ': Critical Warning ' + d.crit);
+  var nm = livello(d.media === 0 ? 0 : 2, 'NVMe ' + d.id + ': errori dati ' + d.media);
+  var n = Math.max(nt, nu, nc, nm);
+  html += '<div class="card ' + NOMI[n] + '"><h2>NVMe ' + esc(d.id) + '</h2>' +
+          '<div class="big ' + NOMI[nt] + '">' + (d.temp == null ? '-' : d.temp + ' °C') + '</div>' +
+          riga('Usura', d.wear == null ? null : d.wear + '%', nu) +
+          riga('Critical Warning', d.crit, nc) +
+          riga('Errori dati', d.media, nm) +
+          '<div class="small">' + esc(d.model) + ' &middot; ' + esc(d.size) +
+          '<br>S/N ' + esc(d.serial) + ' &middot; FW ' + esc(d.fw) + '</div></div>';
+});
+
+// --- Grafico temperature --------------------------------------------
+function grafico() {
+  var H = (D.history || []).filter(function (h) {
+    return h.t && h.t.some(function (v) { return v != null; });
+  });
+  if (!H.length) return '<div class="small">Nessun dato storico.</div>';
+  var W = 900, Ht = 240, L = 42, R = 14, T = 12, B = 28;
+  var xs = H.map(function (h) { return dt(h.d).getTime(); });
+  var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+  var tutti = [];
+  H.forEach(function (h) { h.t.forEach(function (v) { if (v != null) tutti.push(v); }); });
+  var y0 = Math.min(20, Math.floor((Math.min.apply(null, tutti) - 5) / 10) * 10);
+  var y1 = Math.max(70, Math.ceil((Math.max.apply(null, tutti) + 5) / 10) * 10);
+  function X(t) { return x1 === x0 ? L + (W - L - R) / 2 : L + (t - x0) / (x1 - x0) * (W - L - R); }
+  function Y(v) { return T + (y1 - v) / (y1 - y0) * (Ht - T - B); }
+  var s = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" width="100%" height="240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Temperature NVMe">';
+  for (var v = y0; v <= y1; v += 10) {
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#e5e7eb"/>' +
+         '<text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" font-size="11" text-anchor="end" fill="#6b7280">' + v + '°</text>';
+  }
+  [[S.tempGiallo, '#d97706'], [S.tempRosso, '#dc2626']].forEach(function (p) {
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(p[0]) + '" y2="' + Y(p[0]) +
+         '" style="stroke:' + p[1] + ';stroke-dasharray:6 4"/>';
+  });
+  var n = Math.max.apply(null, H.map(function (h) { return h.t.length; }));
+  for (var i = 0; i < n; i++) {
+    var c = COL[i % COL.length], pts = [];
+    H.forEach(function (h, j) { if (h.t[i] != null) pts.push([X(xs[j]), Y(h.t[i]), h]); });
+    s += '<polyline fill="none" stroke="' + c + '" stroke-width="2" points="' +
+         pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
+    pts.forEach(function (p) {
+      s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5" fill="' + c + '">' +
+           '<title>NVMe ' + i + ' - ' + fmt(dt(p[2].d)) + ': ' + p[2].t[i] + ' °C</title></circle>';
+    });
+  }
+  s += '<text x="' + L + '" y="' + (Ht - 8) + '" font-size="11" fill="#6b7280">' + fmtG(new Date(x0)) + '</text>' +
+       '<text x="' + (W - R) + '" y="' + (Ht - 8) + '" font-size="11" text-anchor="end" fill="#6b7280">' + fmtG(new Date(x1)) + '</text></svg>';
+  var leg = '<div class="legend">';
+  for (var k = 0; k < n; k++) leg += '<span><i style="background:' + COL[k % COL.length] + '"></i>NVMe ' + k + '</span>';
+  leg += '<span><i style="background:#d97706"></i>attenzione ' + S.tempGiallo + '°</span>' +
+         '<span><i style="background:#dc2626"></i>critico ' + S.tempRosso + '°</span></div>';
+  return s + leg;
+}
+html += '<div class="card wide"><h2>Temperature ultimi 30 giorni</h2>' + grafico() + '</div>';
+
+// --- Riepilogo problemi in alto -------------------------------------
+if (messaggi.length) {
+  var gr = messaggi.some(function (m) { return m.n === 2; });
+  html = '<div class="card wide alert ' + (gr ? '' : 'warn') + '"><h2>' +
+         (gr ? 'Problemi da controllare subito' : 'Da tenere d\'occhio') + '</h2><ul>' +
+         messaggi.map(function (m) { return '<li>' + esc(m.msg) + '</li>'; }).join('') +
+         '</ul></div>' + html;
+}
+
+// --- Pulsante Aggiorna (solo versione .hta) --------------------------
+var btn = document.getElementById('btn');
+if (D.hta) {
+  btn.innerHTML = 'Aggiorna';
+  document.getElementById('foot').innerHTML =
+    'Aggiornamento automatico una volta al giorno. Premi <b>Aggiorna</b> per i valori di adesso.';
+  try { window.resizeTo(1120, 980); } catch (e) {}
+}
+function aggiorna() {
+  if (!D.hta) { location.reload(); return; }
+  var sh, fso;
+  try {
+    sh  = new ActiveXObject('WScript.Shell');
+    fso = new ActiveXObject('Scripting.FileSystemObject');
+  } catch (e) { location.reload(); return; }
+  function data() { return fso.FileExists(D.self) ? String(fso.GetFile(D.self).DateLastModified) : ''; }
+  var prima = data();
+  btn.disabled = true; btn.innerHTML = 'Aggiornamento...';
+  var rc = sh.Run('schtasks /run /tn "Kalea Dashboard"', 0, true);
+  if (rc !== 0) {
+    alert('Impossibile avviare l\'attivita\' "Kalea Dashboard" (codice ' + rc + ').\nServe un account amministratore.');
+    btn.disabled = false; btn.innerHTML = 'Aggiorna'; return;
+  }
+  var tent = 0;
+  var t = setInterval(function () {
+    tent++;
+    if (data() !== prima) {
+      clearInterval(t);
+      setTimeout(function () { location.reload(); }, 800);
+    } else if (tent > 60) {
+      clearInterval(t);
+      alert('Aggiornamento non completato dopo 60 secondi.\nControlla C:\\Tools\\Kalea\\scripts\\collect.log');
+      btn.disabled = false; btn.innerHTML = 'Aggiorna';
+    }
+  }, 1000);
+}
+
+if (D.host) document.getElementById('titolo').innerHTML = 'Scheda Kalea (RAID 1 sistema) &ndash; server ' + esc(D.host);
+document.getElementById('dot').className = 'dot ' + NOMI[peggiore];
+document.getElementById('statoTxt').innerHTML = ['Tutto OK', 'Attenzione', 'Problema'][peggiore];
+document.getElementById('statoTxt').style.color = ['#16a34a', '#d97706', '#dc2626'][peggiore];
+document.getElementById('main').innerHTML = html;
+</script>
+</body>
+</html>
